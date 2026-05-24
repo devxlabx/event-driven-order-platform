@@ -1,0 +1,24 @@
+# Profil Docker : surcharge des propriétés pour l'environnement conteneurisé
+# Les valeurs sensibles sont injectées via les variables d'environnement du docker-compose
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/order_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres123}
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+
+  jpa:
+    show-sql: false
+
+app:
+  security:
+    api-key: ${API_KEY:order-platform-key-2024}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
